@@ -1,0 +1,1508 @@
+{
+  "configuration" : { },
+  "description" : "Інформаційна система керування змінами в ІТ-інфраструктурі та сервісах",
+  "documentation" : { },
+  "id" : 1,
+  "lastModifiedDate" : "2026-12-17T17:31:18Z",
+  "model" : {
+    "deploymentNodes" : [ {
+      "containerInstances" : [ {
+        "containerId" : "8",
+        "environment" : "Production",
+        "id" : "83",
+        "instanceId" : 1,
+        "properties" : {
+          "structurizr.dsl.identifier" : "webInst"
+        },
+        "relationships" : [ {
+          "description" : "Надсилає запити та отримує результати їх обробки",
+          "destinationId" : "88",
+          "id" : "89",
+          "linkedRelationshipId" : "47",
+          "sourceId" : "83",
+          "technology" : "REST API, JSON, HTTPS"
+        }, {
+          "description" : "Завантажує SPA",
+          "destinationId" : "86",
+          "id" : "99",
+          "sourceId" : "83",
+          "tags" : "Relationship",
+          "technology" : "HTTPS"
+        } ],
+        "tags" : "Container Instance"
+      } ],
+      "environment" : "Production",
+      "id" : "82",
+      "instances" : "1",
+      "name" : "Пристрій користувача",
+      "properties" : {
+        "structurizr.dsl.identifier" : "3fb0e479-0d94-409d-82a3-e522527fd737"
+      },
+      "tags" : "Element,Deployment Node",
+      "technology" : "ПК або смартфон, веббраузер"
+    }, {
+      "children" : [ {
+        "children" : [ {
+          "containerInstances" : [ {
+            "containerId" : "9",
+            "environment" : "Production",
+            "id" : "88",
+            "instanceId" : 1,
+            "properties" : {
+              "structurizr.dsl.identifier" : "apiInst"
+            },
+            "relationships" : [ {
+              "description" : "Публікує події для сповіщень",
+              "destinationId" : "93",
+              "id" : "94",
+              "linkedRelationshipId" : "50",
+              "sourceId" : "88",
+              "technology" : "AMQP"
+            }, {
+              "description" : "Зчитує та зберігає дані",
+              "destinationId" : "97",
+              "id" : "98",
+              "linkedRelationshipId" : "48",
+              "sourceId" : "88",
+              "technology" : "MySQL Protocol (TCP/IP), TLS"
+            } ],
+            "tags" : "Container Instance"
+          } ],
+          "environment" : "Production",
+          "id" : "87",
+          "instances" : "1",
+          "name" : "Web Service",
+          "properties" : {
+            "structurizr.dsl.identifier" : "10e74743-3927-415d-864b-b53efc638f18"
+          },
+          "tags" : "Element,Deployment Node",
+          "technology" : "Python Runtime"
+        }, {
+          "containerInstances" : [ {
+            "containerId" : "30",
+            "environment" : "Production",
+            "id" : "91",
+            "instanceId" : 1,
+            "properties" : {
+              "structurizr.dsl.identifier" : "workerInst"
+            },
+            "relationships" : [ {
+              "description" : "Отримує повідомлення з черги",
+              "destinationId" : "93",
+              "id" : "95",
+              "linkedRelationshipId" : "51",
+              "sourceId" : "91",
+              "technology" : "AMQP"
+            } ],
+            "tags" : "Container Instance"
+          } ],
+          "environment" : "Production",
+          "id" : "90",
+          "instances" : "1",
+          "name" : "Background Worker",
+          "properties" : {
+            "structurizr.dsl.identifier" : "4b287391-dd7e-4f64-9e3e-4b9ec5a1024c"
+          },
+          "tags" : "Element,Deployment Node",
+          "technology" : "Python Runtime"
+        } ],
+        "environment" : "Production",
+        "id" : "85",
+        "infrastructureNodes" : [ {
+          "description" : "Роздача статичних файлів React SPA",
+          "environment" : "Production",
+          "id" : "86",
+          "name" : "Статичний хостинг",
+          "properties" : {
+            "structurizr.dsl.identifier" : "hosting"
+          },
+          "tags" : "Element,Infrastructure Node",
+          "technology" : "Static Hosting"
+        } ],
+        "instances" : "1",
+        "name" : "Хмарна платформа",
+        "properties" : {
+          "structurizr.dsl.identifier" : "b75455e7-6326-4ac0-90c7-950e9b121d23"
+        },
+        "tags" : "Element,Deployment Node",
+        "technology" : "PaaS"
+      }, {
+        "containerInstances" : [ {
+          "containerId" : "29",
+          "environment" : "Production",
+          "id" : "93",
+          "instanceId" : 1,
+          "properties" : {
+            "structurizr.dsl.identifier" : "queueInst"
+          },
+          "tags" : "Container Instance"
+        } ],
+        "environment" : "Production",
+        "id" : "92",
+        "instances" : "1",
+        "name" : "Керований брокер повідомлень",
+        "properties" : {
+          "structurizr.dsl.identifier" : "83277353-128d-4490-b7d4-2bfdadd16580"
+        },
+        "tags" : "Element,Deployment Node",
+        "technology" : "Managed Message Broker"
+      }, {
+        "containerInstances" : [ {
+          "containerId" : "28",
+          "environment" : "Production",
+          "id" : "97",
+          "instanceId" : 1,
+          "properties" : {
+            "structurizr.dsl.identifier" : "dbInst"
+          },
+          "tags" : "Container Instance"
+        } ],
+        "environment" : "Production",
+        "id" : "96",
+        "instances" : "1",
+        "name" : "Керована база даних",
+        "properties" : {
+          "structurizr.dsl.identifier" : "c31d0681-f4d7-4df9-aef0-49f722d172c2"
+        },
+        "tags" : "Element,Deployment Node",
+        "technology" : "DBaaS"
+      } ],
+      "environment" : "Production",
+      "id" : "84",
+      "instances" : "1",
+      "name" : "Хмарне середовище Production",
+      "properties" : {
+        "structurizr.dsl.identifier" : "35f308b4-53d1-4e18-bbad-9defd53f68ab"
+      },
+      "tags" : "Element,Deployment Node"
+    } ],
+    "people" : [ {
+      "description" : "Працівник, який потребує внесення зміни в ІТ-інфраструктуру або сервіс",
+      "id" : "1",
+      "name" : "Ініціатор зміни",
+      "properties" : {
+        "structurizr.dsl.identifier" : "initiator"
+      },
+      "relationships" : [ {
+        "description" : "Створює запит на зміну",
+        "destinationId" : "7",
+        "id" : "33",
+        "sourceId" : "1",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Створює запити на зміну",
+        "destinationId" : "8",
+        "id" : "41",
+        "sourceId" : "1",
+        "tags" : "Relationship",
+        "technology" : "HTTPS"
+      } ],
+      "tags" : "Element,Person"
+    }, {
+      "description" : "Працівник, відповідальний за координацію процесу керування змінами",
+      "id" : "2",
+      "name" : "Менеджер змін",
+      "properties" : {
+        "structurizr.dsl.identifier" : "manager"
+      },
+      "relationships" : [ {
+        "description" : "Координує процес планування зміни",
+        "destinationId" : "7",
+        "id" : "34",
+        "sourceId" : "2",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Координує процес планування змін",
+        "destinationId" : "8",
+        "id" : "42",
+        "sourceId" : "2",
+        "tags" : "Relationship",
+        "technology" : "HTTPS"
+      } ],
+      "tags" : "Element,Person"
+    }, {
+      "description" : "Працівник, відповідальний за прийняття рішення щодо зміни",
+      "id" : "3",
+      "name" : "Погоджувач змін",
+      "properties" : {
+        "structurizr.dsl.identifier" : "approver"
+      },
+      "relationships" : [ {
+        "description" : "Погоджує або відхиляє запити",
+        "destinationId" : "7",
+        "id" : "35",
+        "sourceId" : "3",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Погоджує або відхиляє запити",
+        "destinationId" : "8",
+        "id" : "43",
+        "sourceId" : "3",
+        "tags" : "Relationship",
+        "technology" : "HTTPS"
+      } ],
+      "tags" : "Element,Person"
+    }, {
+      "description" : "Відповідальний за реалізацію змін в ІТ-інфраструктурі",
+      "id" : "4",
+      "name" : "ІТ-спеціаліст",
+      "properties" : {
+        "structurizr.dsl.identifier" : "specialist"
+      },
+      "relationships" : [ {
+        "description" : "Аналізує перетини ІТ-компонентів та фіксує результати реалізації змін",
+        "destinationId" : "7",
+        "id" : "36",
+        "sourceId" : "4",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Аналізує конфлікти та фіксує результати реалізації",
+        "destinationId" : "8",
+        "id" : "44",
+        "sourceId" : "4",
+        "tags" : "Relationship",
+        "technology" : "HTTPS"
+      } ],
+      "tags" : "Element,Person"
+    }, {
+      "description" : "Відповідальний за перевірку якості та результатів реалізації змін",
+      "id" : "5",
+      "name" : "Тестувальник",
+      "properties" : {
+        "structurizr.dsl.identifier" : "tester"
+      },
+      "relationships" : [ {
+        "description" : "Перевіряє результати виконання зміни",
+        "destinationId" : "7",
+        "id" : "37",
+        "sourceId" : "5",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Фіксує результати тестування",
+        "destinationId" : "8",
+        "id" : "45",
+        "sourceId" : "5",
+        "tags" : "Relationship",
+        "technology" : "HTTPS"
+      } ],
+      "tags" : "Element,Person"
+    }, {
+      "description" : "Працівник, відповідальний за адміністрування інформаційної системи",
+      "id" : "6",
+      "name" : "Адміністратор",
+      "properties" : {
+        "structurizr.dsl.identifier" : "admin"
+      },
+      "relationships" : [ {
+        "description" : "Налаштовує права доступу користувачів",
+        "destinationId" : "7",
+        "id" : "38",
+        "sourceId" : "6",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Керує користувачами, ролями та правами доступу",
+        "destinationId" : "8",
+        "id" : "46",
+        "sourceId" : "6",
+        "tags" : "Relationship",
+        "technology" : "HTTPS"
+      } ],
+      "tags" : "Element,Person"
+    } ],
+    "softwareSystems" : [ {
+      "containers" : [ {
+        "description" : "Забезпечує інтерфейс взаємодії користувачів з інформаційною системою",
+        "documentation" : { },
+        "id" : "8",
+        "name" : "Вебзастосунок",
+        "properties" : {
+          "structurizr.dsl.identifier" : "web"
+        },
+        "relationships" : [ {
+          "description" : "Надсилає запити та отримує результати їх обробки",
+          "destinationId" : "9",
+          "id" : "47",
+          "sourceId" : "8",
+          "tags" : "Relationship",
+          "technology" : "REST API, JSON, HTTPS"
+        }, {
+          "description" : "Надсилає захищені запити",
+          "destinationId" : "10",
+          "id" : "53",
+          "sourceId" : "8",
+          "tags" : "Relationship",
+          "technology" : "REST API, JSON, HTTPS"
+        }, {
+          "description" : "Передає облікові дані для входу",
+          "destinationId" : "17",
+          "id" : "54",
+          "sourceId" : "8",
+          "tags" : "Relationship",
+          "technology" : "REST API, JSON, HTTPS"
+        } ],
+        "tags" : "Element,Container,Web",
+        "technology" : "React, TypeScript"
+      }, {
+        "components" : [ {
+          "description" : "Перевіряє автентифікацію користувачів та відповідні права. UC-01, UC-18",
+          "documentation" : { },
+          "group" : "Шар представлення",
+          "id" : "10",
+          "name" : "Фільтр автентифікації та авторизації",
+          "properties" : {
+            "structurizr.dsl.identifier" : "authFilter"
+          },
+          "relationships" : [ {
+            "description" : "Дозволяє керування запитами на зміни",
+            "destinationId" : "11",
+            "id" : "55",
+            "sourceId" : "10",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Дозволяє погодження або відхилення змін",
+            "destinationId" : "12",
+            "id" : "56",
+            "sourceId" : "10",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Дозволяє планування змін",
+            "destinationId" : "13",
+            "id" : "57",
+            "sourceId" : "10",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Дозволяє перевірку ІТ-компонентів",
+            "destinationId" : "14",
+            "id" : "58",
+            "sourceId" : "10",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Дозволяє керування результатами змін",
+            "destinationId" : "16",
+            "id" : "59",
+            "sourceId" : "10",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Дозволяє адміністративні операції",
+            "destinationId" : "17",
+            "id" : "60",
+            "sourceId" : "10",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Дозволяє керування планами",
+            "destinationId" : "15",
+            "id" : "61",
+            "sourceId" : "10",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "FastAPI Dependency"
+        }, {
+          "description" : "Приймає запити на зміну та їх редагування. UC-02, UC-03, UC-04, UC-05",
+          "documentation" : { },
+          "group" : "Шар представлення",
+          "id" : "11",
+          "name" : "Контролер запитів на зміни",
+          "properties" : {
+            "structurizr.dsl.identifier" : "requestController"
+          },
+          "relationships" : [ {
+            "description" : "Викликає операції керування запитами",
+            "destinationId" : "18",
+            "id" : "62",
+            "sourceId" : "11",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "FastAPI Router"
+        }, {
+          "description" : "Приймає рішення щодо погодження або відхилення запиту на зміни. UC-06",
+          "documentation" : { },
+          "group" : "Шар представлення",
+          "id" : "12",
+          "name" : "Контролер погоджень",
+          "properties" : {
+            "structurizr.dsl.identifier" : "approvalController"
+          },
+          "relationships" : [ {
+            "description" : "Передає рішення щодо зміни",
+            "destinationId" : "19",
+            "id" : "63",
+            "sourceId" : "12",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "FastAPI Router"
+        }, {
+          "description" : "Приймає запити на перевірку часових конфліктів та коригує час. UC-08, UC-10",
+          "documentation" : { },
+          "group" : "Шар представлення",
+          "id" : "13",
+          "name" : "Контролер планування часу",
+          "properties" : {
+            "structurizr.dsl.identifier" : "planningController"
+          },
+          "relationships" : [ {
+            "description" : "Ініціює перевірку часових конфліктів та перепланування",
+            "destinationId" : "20",
+            "id" : "64",
+            "sourceId" : "13",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "FastAPI Router"
+        }, {
+          "description" : "Приймає запити на перевірку перетинів ІТ-компонентів. UC-09",
+          "documentation" : { },
+          "group" : "Шар представлення",
+          "id" : "14",
+          "name" : "Контролер перевірки ІТ-компонентів",
+          "properties" : {
+            "structurizr.dsl.identifier" : "componentController"
+          },
+          "relationships" : [ {
+            "description" : "Ініціює перевірку сумісності ІТ-компонентів",
+            "destinationId" : "21",
+            "id" : "65",
+            "sourceId" : "14",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "FastAPI Router"
+        }, {
+          "description" : "Приймає дані планів реалізації, rollback-планів. UC-11",
+          "documentation" : { },
+          "group" : "Шар представлення",
+          "id" : "15",
+          "name" : "Контролер планів",
+          "properties" : {
+            "structurizr.dsl.identifier" : "planController"
+          },
+          "relationships" : [ {
+            "description" : "Передає дані планів реалізації та rollback-планів",
+            "destinationId" : "22",
+            "id" : "68",
+            "sourceId" : "15",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "FastAPI Router"
+        }, {
+          "description" : "Приймає дані результатів реалізації та тестування. UC-12, UC-13, UC-14, UC-15, UC-16, UC-17",
+          "documentation" : { },
+          "group" : "Шар представлення",
+          "id" : "16",
+          "name" : "Контролер результатів",
+          "properties" : {
+            "structurizr.dsl.identifier" : "resultController"
+          },
+          "relationships" : [ {
+            "description" : "Передає результати виконання змін",
+            "destinationId" : "23",
+            "id" : "66",
+            "sourceId" : "16",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "FastAPI Router"
+        }, {
+          "description" : "Приймає запити на вхід до системи та адміністрування прав доступу. UC-01, UC-18",
+          "documentation" : { },
+          "group" : "Шар представлення",
+          "id" : "17",
+          "name" : "Контролер прав доступу",
+          "properties" : {
+            "structurizr.dsl.identifier" : "accessController"
+          },
+          "relationships" : [ {
+            "description" : "Передає запити на керування доступом",
+            "destinationId" : "24",
+            "id" : "67",
+            "sourceId" : "17",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "FastAPI Router"
+        }, {
+          "description" : "Керує запитами та підбором workflow.\n UC-02, UC-03, UC-04, UC-05",
+          "documentation" : { },
+          "group" : "Шар застосунку та домену",
+          "id" : "18",
+          "name" : "Керування запитами на зміни",
+          "properties" : {
+            "structurizr.dsl.identifier" : "requestService"
+          },
+          "relationships" : [ {
+            "description" : "Створює та оновлює запити",
+            "destinationId" : "25",
+            "id" : "69",
+            "sourceId" : "18",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Python"
+        }, {
+          "description" : "бробляє рішення, оновлює статуси та ініціює сповіщення.\n UC-06, UC-07",
+          "documentation" : { },
+          "group" : "Шар застосунку та домену",
+          "id" : "19",
+          "name" : "Керування погодженнями",
+          "properties" : {
+            "structurizr.dsl.identifier" : "approvalService"
+          },
+          "relationships" : [ {
+            "description" : "Отримує запити, зберігає рішення та оновлює статуси змін",
+            "destinationId" : "25",
+            "id" : "70",
+            "sourceId" : "19",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Ініціює сповіщення про прийняте рішення",
+            "destinationId" : "27",
+            "id" : "71",
+            "sourceId" : "19",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Python"
+        }, {
+          "description" : "Перевіряє часові конфлікти та координує перепланування. \n UC-08, UC-10",
+          "documentation" : { },
+          "group" : "Шар застосунку та домену",
+          "id" : "20",
+          "name" : "Керування часовими перетинами",
+          "properties" : {
+            "structurizr.dsl.identifier" : "timeService"
+          },
+          "relationships" : [ {
+            "description" : "Отримує заплановані зміни, оновлює час та зберігає рішення",
+            "destinationId" : "25",
+            "id" : "72",
+            "sourceId" : "20",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Ініціює перевірку сумісності при часовому перетині",
+            "destinationId" : "21",
+            "id" : "73",
+            "sourceId" : "20",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Резервує час",
+            "destinationId" : "26",
+            "id" : "74",
+            "sourceId" : "20",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Python"
+        }, {
+          "description" : "Виявляє спільні ІТ-компоненти та перевіряє їх сумісність.\n UC-09",
+          "documentation" : { },
+          "group" : "Шар застосунку та домену",
+          "id" : "21",
+          "name" : "Керування перетинами ІТ-компонентів",
+          "properties" : {
+            "structurizr.dsl.identifier" : "componentService"
+          },
+          "relationships" : [ {
+            "description" : "Отримує дані ІТ-компонентів",
+            "destinationId" : "25",
+            "id" : "75",
+            "sourceId" : "21",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Python"
+        }, {
+          "description" : "Забезпечує погодження планy реалізації та rollback-планy. UC-11",
+          "documentation" : { },
+          "group" : "Шар застосунку та домену",
+          "id" : "22",
+          "name" : "Керування планами",
+          "properties" : {
+            "structurizr.dsl.identifier" : "planService"
+          },
+          "relationships" : [ {
+            "description" : "Отримує та зберігає плани реалізації й rollback-плани",
+            "destinationId" : "25",
+            "id" : "76",
+            "sourceId" : "22",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Python"
+        }, {
+          "description" : "Фіксує результати реалізації, тестування та веде історію змін.\n UC-12, UC-13, UC-14, UC-15, UC-16, UC-17",
+          "documentation" : { },
+          "group" : "Шар застосунку та домену",
+          "id" : "23",
+          "name" : "Керування результатами змін",
+          "properties" : {
+            "structurizr.dsl.identifier" : "resultService"
+          },
+          "relationships" : [ {
+            "description" : "Зберігає результати реалізації й тестування та отримує історію змін",
+            "destinationId" : "25",
+            "id" : "77",
+            "sourceId" : "23",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Python"
+        }, {
+          "description" : "Керує користувачами, ролями та правами доступу. UC-01, UC-18",
+          "documentation" : { },
+          "group" : "Шар застосунку та домену",
+          "id" : "24",
+          "name" : "Керування доступом",
+          "properties" : {
+            "structurizr.dsl.identifier" : "accessService"
+          },
+          "relationships" : [ {
+            "description" : "Отримує та оновлює дані користувачів, ролей і прав доступу",
+            "destinationId" : "25",
+            "id" : "78",
+            "sourceId" : "24",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Python"
+        }, {
+          "description" : "Реалізують РепозиторійЗапитів, РепозиторійЗмін, РепозиторійКористувачів та Прав",
+          "documentation" : { },
+          "group" : "Інфраструктурний шар",
+          "id" : "25",
+          "name" : "Репозиторій MySQL",
+          "properties" : {
+            "structurizr.dsl.identifier" : "Repository"
+          },
+          "relationships" : [ {
+            "description" : "Зчитує та зберігає дані",
+            "destinationId" : "28",
+            "id" : "79",
+            "sourceId" : "25",
+            "tags" : "Relationship",
+            "technology" : "MySQL Protocol (TCP/IP), TLS"
+          } ],
+          "tags" : "Element,Component,Repository",
+          "technology" : "Python, SQL"
+        }, {
+          "description" : "Реалізує інтерфейс СервісКалендаря.",
+          "documentation" : { },
+          "group" : "Інфраструктурний шар",
+          "id" : "26",
+          "name" : "Адаптер календаря",
+          "properties" : {
+            "structurizr.dsl.identifier" : "calendarAdapter"
+          },
+          "relationships" : [ {
+            "description" : "Реєструє події в календарі",
+            "destinationId" : "31",
+            "id" : "80",
+            "sourceId" : "26",
+            "tags" : "Relationship",
+            "technology" : "Google Calendar API, HTTPS, OAuth 2.0"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Python, Google Calendar API"
+        }, {
+          "description" : "Публікує повідомлення в чергу.",
+          "documentation" : { },
+          "group" : "Інфраструктурний шар",
+          "id" : "27",
+          "name" : "Адаптер сповіщень",
+          "properties" : {
+            "structurizr.dsl.identifier" : "queueAdapter"
+          },
+          "relationships" : [ {
+            "description" : "Надсилання сповіщень до черги",
+            "destinationId" : "29",
+            "id" : "81",
+            "sourceId" : "27",
+            "tags" : "Relationship,Async",
+            "technology" : "AMQP"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Python"
+        } ],
+        "description" : "Реалізує бізнес-логіку керування змінами, планування, погодження, перевірки конфліктів та контролю доступу",
+        "documentation" : { },
+        "id" : "9",
+        "name" : "Backend",
+        "properties" : {
+          "structurizr.dsl.identifier" : "api"
+        },
+        "relationships" : [ {
+          "description" : "Зчитує та зберігає дані",
+          "destinationId" : "28",
+          "id" : "48",
+          "sourceId" : "9",
+          "tags" : "Relationship",
+          "technology" : "MySQL Protocol (TCP/IP), TLS"
+        }, {
+          "description" : "Реєструє нові події в календарі",
+          "destinationId" : "31",
+          "id" : "49",
+          "sourceId" : "9",
+          "tags" : "Relationship",
+          "technology" : "Google Calendar API, HTTPS, OAuth 2.0"
+        }, {
+          "description" : "Публікує події для сповіщень",
+          "destinationId" : "29",
+          "id" : "50",
+          "sourceId" : "9",
+          "tags" : "Relationship,Async",
+          "technology" : "AMQP"
+        } ],
+        "tags" : "Element,Container",
+        "technology" : "Python, FastAPI"
+      }, {
+        "description" : "Зберігає дані користувачів, проєктів, запитів та змін",
+        "documentation" : { },
+        "id" : "28",
+        "name" : "База даних",
+        "properties" : {
+          "structurizr.dsl.identifier" : "db"
+        },
+        "tags" : "Element,Container,Database",
+        "technology" : "MySQL"
+      }, {
+        "description" : "Зберігає повідомлення в черзі до моменту їх обробки",
+        "documentation" : { },
+        "id" : "29",
+        "name" : "Брокер повідомлень",
+        "properties" : {
+          "structurizr.dsl.identifier" : "queue"
+        },
+        "tags" : "Element,Container,Queue",
+        "technology" : "RabbitMQ"
+      }, {
+        "description" : "Отримує повідомлення з черги, формує електронні листи та надсилає їх через Gmail API",
+        "documentation" : { },
+        "id" : "30",
+        "name" : "Обробник сповіщень",
+        "properties" : {
+          "structurizr.dsl.identifier" : "worker"
+        },
+        "relationships" : [ {
+          "description" : "Отримує повідомлення з черги",
+          "destinationId" : "29",
+          "id" : "51",
+          "sourceId" : "30",
+          "tags" : "Relationship,Async",
+          "technology" : "AMQP"
+        }, {
+          "description" : "Надсилає електронні листи",
+          "destinationId" : "32",
+          "id" : "52",
+          "sourceId" : "30",
+          "tags" : "Relationship",
+          "technology" : "Gmail API, HTTPS, OAuth 2.0"
+        } ],
+        "tags" : "Element,Container",
+        "technology" : "Python"
+      } ],
+      "description" : "Забезпечує керування життєвим циклом змін в ІТ-інфраструктурі та сервісах",
+      "documentation" : { },
+      "id" : "7",
+      "name" : "ІС керування змінами в ІТ-інфраструктурі та сервісах",
+      "properties" : {
+        "structurizr.dsl.identifier" : "system"
+      },
+      "relationships" : [ {
+        "description" : "Резервує час реалізації зміни",
+        "destinationId" : "31",
+        "id" : "39",
+        "sourceId" : "7",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Надсилає листи",
+        "destinationId" : "32",
+        "id" : "40",
+        "sourceId" : "7",
+        "tags" : "Relationship"
+      } ],
+      "tags" : "Element,Software System"
+    }, {
+      "description" : "Зберігає інформацію про розклад запланованих змін",
+      "documentation" : { },
+      "id" : "31",
+      "name" : "Google Calendar",
+      "properties" : {
+        "structurizr.dsl.identifier" : "calendar"
+      },
+      "tags" : "Element,Software System,External"
+    }, {
+      "description" : "Забезпечує доставку електронних листів",
+      "documentation" : { },
+      "id" : "32",
+      "name" : "Gmail",
+      "properties" : {
+        "structurizr.dsl.identifier" : "gmail"
+      },
+      "tags" : "Element,Software System,External"
+    } ]
+  },
+  "name" : "Change Management",
+  "properties" : {
+    "structurizr.inspection.error" : "43",
+    "structurizr.dsl" : "CndvcmtzcGFjZSAiQ2hhbmdlIE1hbmFnZW1lbnQiICLQhtC90YTQvtGA0LzQsNGG0ZbQudC90LAg0YHQuNGB0YLQtdC80LAg0LrQtdGA0YPQstCw0L3QvdGPINC30LzRltC90LDQvNC4INCyINCG0KIt0ZbQvdGE0YDQsNGB0YLRgNGD0LrRgtGD0YDRliDRgtCwINGB0LXRgNCy0ZbRgdCw0YUiIHsKCiAgICAhaW1wbGllZFJlbGF0aW9uc2hpcHMgZmFsc2UKCiAgICBtb2RlbCB7CgogICAgICAgIGluaXRpYXRvciA9IHBlcnNvbiAi0IbQvdGW0YbRltCw0YLQvtGAINC30LzRltC90LgiICLQn9GA0LDRhtGW0LLQvdC40LosINGP0LrQuNC5INC/0L7RgtGA0LXQsdGD0ZQg0LLQvdC10YHQtdC90L3RjyDQt9C80ZbQvdC4INCyINCG0KIt0ZbQvdGE0YDQsNGB0YLRgNGD0LrRgtGD0YDRgyDQsNCx0L4g0YHQtdGA0LLRltGBIgoKICAgICAgICBtYW5hZ2VyID0gcGVyc29uICLQnNC10L3QtdC00LbQtdGAINC30LzRltC9IiAi0J/RgNCw0YbRltCy0L3QuNC6LCDQstGW0LTQv9C+0LLRltC00LDQu9GM0L3QuNC5INC30LAg0LrQvtC+0YDQtNC40L3QsNGG0ZbRjiDQv9GA0L7RhtC10YHRgyDQutC10YDRg9Cy0LDQvdC90Y8g0LfQvNGW0L3QsNC80LgiCgogICAgICAgIGFwcHJvdmVyID0gcGVyc29uICLQn9C+0LPQvtC00LbRg9Cy0LDRhyDQt9C80ZbQvSIgItCf0YDQsNGG0ZbQstC90LjQuiwg0LLRltC00L/QvtCy0ZbQtNCw0LvRjNC90LjQuSDQt9CwINC/0YDQuNC50L3Rj9GC0YLRjyDRgNGW0YjQtdC90L3RjyDRidC+0LTQviDQt9C80ZbQvdC4IgoKICAgICAgICBzcGVjaWFsaXN0ID0gcGVyc29uICLQhtCiLdGB0L/QtdGG0ZbQsNC70ZbRgdGCIiAi0JLRltC00L/QvtCy0ZbQtNCw0LvRjNC90LjQuSDQt9CwINGA0LXQsNC70ZbQt9Cw0YbRltGOINC30LzRltC9INCyINCG0KIt0ZbQvdGE0YDQsNGB0YLRgNGD0LrRgtGD0YDRliIKCiAgICAgICAgdGVzdGVyID0gcGVyc29uICLQotC10YHRgtGD0LLQsNC70YzQvdC40LoiICLQktGW0LTQv9C+0LLRltC00LDQu9GM0L3QuNC5INC30LAg0L/QtdGA0LXQstGW0YDQutGDINGP0LrQvtGB0YLRliDRgtCwINGA0LXQt9GD0LvRjNGC0LDRgtGW0LIg0YDQtdCw0LvRltC30LDRhtGW0Zcg0LfQvNGW0L0iCgogICAgICAgIGFkbWluID0gcGVyc29uICLQkNC00LzRltC90ZbRgdGC0YDQsNGC0L7RgCIgItCf0YDQsNGG0ZbQstC90LjQuiwg0LLRltC00L/QvtCy0ZbQtNCw0LvRjNC90LjQuSDQt9CwINCw0LTQvNGW0L3RltGB0YLRgNGD0LLQsNC90L3RjyDRltC90YTQvtGA0LzQsNGG0ZbQudC90L7RlyDRgdC40YHRgtC10LzQuCIKCiAgICAgICAgc3lzdGVtID0gc29mdHdhcmVTeXN0ZW0gItCG0KEg0LrQtdGA0YPQstCw0L3QvdGPINC30LzRltC90LDQvNC4INCyINCG0KIt0ZbQvdGE0YDQsNGB0YLRgNGD0LrRgtGD0YDRliDRgtCwINGB0LXRgNCy0ZbRgdCw0YUiICLQl9Cw0LHQtdC30L/QtdGH0YPRlCDQutC10YDRg9Cy0LDQvdC90Y8g0LbQuNGC0YLRlNCy0LjQvCDRhtC40LrQu9C+0Lwg0LfQvNGW0L0g0LIg0IbQoi3RltC90YTRgNCw0YHRgtGA0YPQutGC0YPRgNGWINGC0LAg0YHQtdGA0LLRltGB0LDRhSIgewoKICAgICAgICB3ZWIgPSBjb250YWluZXIgItCS0LXQsdC30LDRgdGC0L7RgdGD0L3QvtC6IiAi0JfQsNCx0LXQt9C/0LXRh9GD0ZQg0ZbQvdGC0LXRgNGE0LXQudGBINCy0LfQsNGU0LzQvtC00ZbRlyDQutC+0YDQuNGB0YLRg9Cy0LDRh9GW0LIg0Lcg0ZbQvdGE0L7RgNC80LDRhtGW0LnQvdC+0Y4g0YHQuNGB0YLQtdC80L7RjiIgIlJlYWN0LCBUeXBlU2NyaXB0IiB7CiAgICAgICAgICAgIHRhZ3MgIldlYiIKICAgICAgICB9CgogICAgICAgIGFwaSA9IGNvbnRhaW5lciAiQmFja2VuZCIgItCg0LXQsNC70ZbQt9GD0ZQg0LHRltC30L3QtdGBLdC70L7Qs9GW0LrRgyDQutC10YDRg9Cy0LDQvdC90Y8g0LfQvNGW0L3QsNC80LgsINC/0LvQsNC90YPQstCw0L3QvdGPLCDQv9C+0LPQvtC00LbQtdC90L3Rjywg0L/QtdGA0LXQstGW0YDQutC4INC60L7QvdGE0LvRltC60YLRltCyINGC0LAg0LrQvtC90YLRgNC+0LvRjiDQtNC+0YHRgtGD0L/RgyIgIlB5dGhvbiwgRmFzdEFQSSIgewoKICAgICAgICAgICAgLy8g0KjQsNGAINC/0YDQtdC00YHRgtCw0LLQu9C10L3QvdGPCgogICAgICAgICAgICBncm91cCAi0KjQsNGAINC/0YDQtdC00YHRgtCw0LLQu9C10L3QvdGPIiB7CgogICAgICAgICAgICAgICAgYXV0aEZpbHRlciA9IGNvbXBvbmVudCAi0KTRltC70YzRgtGAINCw0LLRgtC10L3RgtC40YTRltC60LDRhtGW0Zcg0YLQsCDQsNCy0YLQvtGA0LjQt9Cw0YbRltGXIiAi0J/QtdGA0LXQstGW0YDRj9GUINCw0LLRgtC10L3RgtC40YTRltC60LDRhtGW0Y4g0LrQvtGA0LjRgdGC0YPQstCw0YfRltCyINGC0LAg0LLRltC00L/QvtCy0ZbQtNC90ZYg0L/RgNCw0LLQsC4gVUMtMDEsIFVDLTE4IiAiRmFzdEFQSSBEZXBlbmRlbmN5IgoKICAgICAgICAgICAgICAgIHJlcXVlc3RDb250cm9sbGVyID0gY29tcG9uZW50ICLQmtC+0L3RgtGA0L7Qu9C10YAg0LfQsNC/0LjRgtGW0LIg0L3QsCDQt9C80ZbQvdC4IiAi0J/RgNC40LnQvNCw0ZQg0LfQsNC/0LjRgtC4INC90LAg0LfQvNGW0L3RgyDRgtCwINGX0YUg0YDQtdC00LDQs9GD0LLQsNC90L3Rjy4gVUMtMDIsIFVDLTAzLCBVQy0wNCwgVUMtMDUiICJGYXN0QVBJIFJvdXRlciIKCiAgICAgICAgICAgICAgICBhcHByb3ZhbENvbnRyb2xsZXIgPSBjb21wb25lbnQgItCa0L7QvdGC0YDQvtC70LXRgCDQv9C+0LPQvtC00LbQtdC90YwiICLQn9GA0LjQudC80LDRlCDRgNGW0YjQtdC90L3RjyDRidC+0LTQviDQv9C+0LPQvtC00LbQtdC90L3RjyDQsNCx0L4g0LLRltC00YXQuNC70LXQvdC90Y8g0LfQsNC/0LjRgtGDINC90LAg0LfQvNGW0L3QuC4gVUMtMDYiICJGYXN0QVBJIFJvdXRlciIKCiAgICAgICAgICAgICAgICBwbGFubmluZ0NvbnRyb2xsZXIgPSBjb21wb25lbnQgItCa0L7QvdGC0YDQvtC70LXRgCDQv9C70LDQvdGD0LLQsNC90L3RjyDRh9Cw0YHRgyIgItCf0YDQuNC50LzQsNGUINC30LDQv9C40YLQuCDQvdCwINC/0LXRgNC10LLRltGA0LrRgyDRh9Cw0YHQvtCy0LjRhSDQutC+0L3RhNC70ZbQutGC0ZbQsiDRgtCwINC60L7RgNC40LPRg9GUINGH0LDRgS4gVUMtMDgsIFVDLTEwIiAiRmFzdEFQSSBSb3V0ZXIiCgogICAgICAgICAgICAgICAgY29tcG9uZW50Q29udHJvbGxlciA9IGNvbXBvbmVudCAi0JrQvtC90YLRgNC+0LvQtdGAINC/0LXRgNC10LLRltGA0LrQuCDQhtCiLdC60L7QvNC/0L7QvdC10L3RgtGW0LIiICLQn9GA0LjQudC80LDRlCDQt9Cw0L/QuNGC0Lgg0L3QsCDQv9C10YDQtdCy0ZbRgNC60YMg0L/QtdGA0LXRgtC40L3RltCyINCG0KIt0LrQvtC80L/QvtC90LXQvdGC0ZbQsi4gVUMtMDkiICJGYXN0QVBJIFJvdXRlciIKICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgcGxhbkNvbnRyb2xsZXIgPSBjb21wb25lbnQgItCa0L7QvdGC0YDQvtC70LXRgCDQv9C70LDQvdGW0LIiICLQn9GA0LjQudC80LDRlCDQtNCw0L3RliDQv9C70LDQvdGW0LIg0YDQtdCw0LvRltC30LDRhtGW0ZcsIHJvbGxiYWNrLdC/0LvQsNC90ZbQsi4gVUMtMTEiICJGYXN0QVBJIFJvdXRlciIKICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgcmVzdWx0Q29udHJvbGxlciA9IGNvbXBvbmVudCAi0JrQvtC90YLRgNC+0LvQtdGAINGA0LXQt9GD0LvRjNGC0LDRgtGW0LIiICLQn9GA0LjQudC80LDRlCDQtNCw0L3RliDRgNC10LfRg9C70YzRgtCw0YLRltCyINGA0LXQsNC70ZbQt9Cw0YbRltGXINGC0LAg0YLQtdGB0YLRg9Cy0LDQvdC90Y8uIFVDLTEyLCBVQy0xMywgVUMtMTQsIFVDLTE1LCBVQy0xNiwgVUMtMTciICJGYXN0QVBJIFJvdXRlciIKCiAgICAgICAgICAgICAgICBhY2Nlc3NDb250cm9sbGVyID0gY29tcG9uZW50ICLQmtC+0L3RgtGA0L7Qu9C10YAg0L/RgNCw0LIg0LTQvtGB0YLRg9C/0YMiICLQn9GA0LjQudC80LDRlCDQt9Cw0L/QuNGC0Lgg0L3QsCDQstGF0ZbQtCDQtNC+INGB0LjRgdGC0LXQvNC4INGC0LAg0LDQtNC80ZbQvdGW0YHRgtGA0YPQstCw0L3QvdGPINC/0YDQsNCyINC00L7RgdGC0YPQv9GDLiBVQy0wMSwgVUMtMTgiICJGYXN0QVBJIFJvdXRlciIKCiAgICAgICAgICAgIH0KCiAgICAgICAgICAgIC8vINCo0LDRgCDQt9Cw0YHRgtC+0YHRg9C90LrRgyDRgtCwINC00L7QvNC10L3RgwoKICAgICAgICAgICAgZ3JvdXAgItCo0LDRgCDQt9Cw0YHRgtC+0YHRg9C90LrRgyDRgtCwINC00L7QvNC10L3RgyIgewoKICAgICAgICAgICAgICAgIHJlcXVlc3RTZXJ2aWNlID0gY29tcG9uZW50ICLQmtC10YDRg9Cy0LDQvdC90Y8g0LfQsNC/0LjRgtCw0LzQuCDQvdCwINC30LzRltC90LgiICLQmtC10YDRg9GUINC30LDQv9C40YLQsNC80Lgg0YLQsCDQv9GW0LTQsdC+0YDQvtC8IHdvcmtmbG93LlxuIFVDLTAyLCBVQy0wMywgVUMtMDQsIFVDLTA1IiAiUHl0aG9uIgoKICAgICAgICAgICAgICAgIGFwcHJvdmFsU2VydmljZSA9IGNvbXBvbmVudCAi0JrQtdGA0YPQstCw0L3QvdGPINC/0L7Qs9C+0LTQttC10L3QvdGP0LzQuCIgItCx0YDQvtCx0LvRj9GUINGA0ZbRiNC10L3QvdGPLCDQvtC90L7QstC70Y7RlCDRgdGC0LDRgtGD0YHQuCDRgtCwINGW0L3RltGG0ZbRjtGUINGB0L/QvtCy0ZbRidC10L3QvdGPLlxuIFVDLTA2LCBVQy0wNyIgIlB5dGhvbiIKCiAgICAgICAgICAgICAgICB0aW1lU2VydmljZSA9IGNvbXBvbmVudCAi0JrQtdGA0YPQstCw0L3QvdGPINGH0LDRgdC+0LLQuNC80Lgg0L/QtdGA0LXRgtC40L3QsNC80LgiICLQn9C10YDQtdCy0ZbRgNGP0ZQg0YfQsNGB0L7QstGWINC60L7QvdGE0LvRltC60YLQuCDRgtCwINC60L7QvtGA0LTQuNC90YPRlCDQv9C10YDQtdC/0LvQsNC90YPQstCw0L3QvdGPLiBcbiBVQy0wOCwgVUMtMTAiICJQeXRob24iCgogICAgICAgICAgICAgICAgY29tcG9uZW50U2VydmljZSA9IGNvbXBvbmVudCAi0JrQtdGA0YPQstCw0L3QvdGPINC/0LXRgNC10YLQuNC90LDQvNC4INCG0KIt0LrQvtC80L/QvtC90LXQvdGC0ZbQsiIgItCS0LjRj9Cy0LvRj9GUINGB0L/RltC70YzQvdGWINCG0KIt0LrQvtC80L/QvtC90LXQvdGC0Lgg0YLQsCDQv9C10YDQtdCy0ZbRgNGP0ZQg0ZfRhSDRgdGD0LzRltGB0L3RltGB0YLRjC5cbiBVQy0wOSIgIlB5dGhvbiIKCiAgICAgICAgICAgICAgICBwbGFuU2VydmljZSA9IGNvbXBvbmVudCAi0JrQtdGA0YPQstCw0L3QvdGPINC/0LvQsNC90LDQvNC4IiAi0JfQsNCx0LXQt9C/0LXRh9GD0ZQg0L/QvtCz0L7QtNC20LXQvdC90Y8g0L/Qu9Cw0L15INGA0LXQsNC70ZbQt9Cw0YbRltGXINGC0LAgcm9sbGJhY2st0L/Qu9Cw0L15LiBVQy0xMSIgIlB5dGhvbiIKCiAgICAgICAgICAgICAgICByZXN1bHRTZXJ2aWNlID0gY29tcG9uZW50ICLQmtC10YDRg9Cy0LDQvdC90Y8g0YDQtdC30YPQu9GM0YLQsNGC0LDQvNC4INC30LzRltC9IiAi0KTRltC60YHRg9GUINGA0LXQt9GD0LvRjNGC0LDRgtC4INGA0LXQsNC70ZbQt9Cw0YbRltGXLCDRgtC10YHRgtGD0LLQsNC90L3RjyDRgtCwINCy0LXQtNC1INGW0YHRgtC+0YDRltGOINC30LzRltC9LlxuIFVDLTEyLCBVQy0xMywgVUMtMTQsIFVDLTE1LCBVQy0xNiwgVUMtMTciICJQeXRob24iCgogICAgICAgICAgICAgICAgYWNjZXNzU2VydmljZSA9IGNvbXBvbmVudCAi0JrQtdGA0YPQstCw0L3QvdGPINC00L7RgdGC0YPQv9C+0LwiICLQmtC10YDRg9GUINC60L7RgNC40YHRgtGD0LLQsNGH0LDQvNC4LCDRgNC+0LvRj9C80Lgg0YLQsCDQv9GA0LDQstCw0LzQuCDQtNC+0YHRgtGD0L/Rgy4gVUMtMDEsIFVDLTE4IiAiUHl0aG9uIgoKICAgICAgICAgICAgfQoKICAgICAgICAgICAgLy8g0IbQvdGE0YDQsNGB0YLRgNGD0LrRgtGD0YDQvdC40Lkg0YjQsNGACgogICAgICAgICAgICBncm91cCAi0IbQvdGE0YDQsNGB0YLRgNGD0LrRgtGD0YDQvdC40Lkg0YjQsNGAIiB7CgogICAgICAgICAgICAgICAgUmVwb3NpdG9yeSA9IGNvbXBvbmVudCAi0KDQtdC/0L7Qt9C40YLQvtGA0ZbQuSBNeVNRTCIgItCg0LXQsNC70ZbQt9GD0Y7RgtGMINCg0LXQv9C+0LfQuNGC0L7RgNGW0LnQl9Cw0L/QuNGC0ZbQsiwg0KDQtdC/0L7Qt9C40YLQvtGA0ZbQudCX0LzRltC9LCDQoNC10L/QvtC30LjRgtC+0YDRltC50JrQvtGA0LjRgdGC0YPQstCw0YfRltCyINGC0LAg0J/RgNCw0LIiICJQeXRob24sIFNRTCJ7CiAgICAgICAgICAgICAgICAgICAgdGFncyAiUmVwb3NpdG9yeSIKICAgICAgICAgICAgICAgIH0KCiAgICAgICAgICAgICAgICBjYWxlbmRhckFkYXB0ZXIgPSBjb21wb25lbnQgItCQ0LTQsNC/0YLQtdGAINC60LDQu9C10L3QtNCw0YDRjyIgItCg0LXQsNC70ZbQt9GD0ZQg0ZbQvdGC0LXRgNGE0LXQudGBINCh0LXRgNCy0ZbRgdCa0LDQu9C10L3QtNCw0YDRjy4iICJQeXRob24sIEdvb2dsZSBDYWxlbmRhciBBUEkiCgogICAgICAgICAgICAgICAgcXVldWVBZGFwdGVyID0gY29tcG9uZW50ICLQkNC00LDQv9GC0LXRgCDRgdC/0L7QstGW0YnQtdC90YwiICLQn9GD0LHQu9GW0LrRg9GUINC/0L7QstGW0LTQvtC80LvQtdC90L3RjyDQsiDRh9C10YDQs9GDLiIgIlB5dGhvbiIKCiAgICAgICAgICAgIH0KCiAgICAgICAgfQoKICAgICAgICBkYiA9IGNvbnRhaW5lciAi0JHQsNC30LAg0LTQsNC90LjRhSIgICLQl9Cx0LXRgNGW0LPQsNGUINC00LDQvdGWINC60L7RgNC40YHRgtGD0LLQsNGH0ZbQsiwg0L/RgNC+0ZTQutGC0ZbQsiwg0LfQsNC/0LjRgtGW0LIg0YLQsCDQt9C80ZbQvSIgIk15U1FMIiB7CiAgICAgICAgICAgIHRhZ3MgIkRhdGFiYXNlIgogICAgICAgIH0KCiAgICAgICAgICAgIHF1ZXVlID0gY29udGFpbmVyICLQkdGA0L7QutC10YAg0L/QvtCy0ZbQtNC+0LzQu9C10L3RjCIgItCX0LHQtdGA0ZbQs9Cw0ZQg0L/QvtCy0ZbQtNC+0LzQu9C10L3QvdGPINCyINGH0LXRgNC30ZYg0LTQviDQvNC+0LzQtdC90YLRgyDRl9GFINC+0LHRgNC+0LHQutC4IiAiUmFiYml0TVEiIHsKICAgICAgICAgICAgICAgIHRhZ3MgIlF1ZXVlIgogICAgICAgICAgICB9CgogICAgICAgICAgICB3b3JrZXIgPSBjb250YWluZXIgItCe0LHRgNC+0LHQvdC40Log0YHQv9C+0LLRltGJ0LXQvdGMIiAi0J7RgtGA0LjQvNGD0ZQg0L/QvtCy0ZbQtNC+0LzQu9C10L3QvdGPINC3INGH0LXRgNCz0LgsINGE0L7RgNC80YPRlCDQtdC70LXQutGC0YDQvtC90L3RliDQu9C40YHRgtC4INGC0LAg0L3QsNC00YHQuNC70LDRlCDRl9GFINGH0LXRgNC10LcgR21haWwgQVBJIiAiUHl0aG9uIgoKICAgICAgICB9CgogICAgICAgIGNhbGVuZGFyID0gc29mdHdhcmVTeXN0ZW0gIkdvb2dsZSBDYWxlbmRhciIgItCX0LHQtdGA0ZbQs9Cw0ZQg0ZbQvdGE0L7RgNC80LDRhtGW0Y4g0L/RgNC+INGA0L7Qt9C60LvQsNC0INC30LDQv9C70LDQvdC+0LLQsNC90LjRhSDQt9C80ZbQvSIgewogICAgICAgICAgICB0YWdzICJFeHRlcm5hbCIKICAgICAgICB9CgogICAgICAgIGdtYWlsID0gc29mdHdhcmVTeXN0ZW0gIkdtYWlsIiAi0JfQsNCx0LXQt9C/0LXRh9GD0ZQg0LTQvtGB0YLQsNCy0LrRgyDQtdC70LXQutGC0YDQvtC90L3QuNGFINC70LjRgdGC0ZbQsiIgewogICAgICAgICAgICB0YWdzICJFeHRlcm5hbCIKICAgICAgICB9CgogICAgICAgIC8vID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CiAgICAgICAgLy8g0JfQsifRj9C30LrQuCBDMQogICAgICAgIC8vID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CgogICAgICAgIGluaXRpYXRvciAtPiBzeXN0ZW0gItCh0YLQstC+0YDRjtGUINC30LDQv9C40YIg0L3QsCDQt9C80ZbQvdGDIgogICAgICAgIG1hbmFnZXIgLT4gc3lzdGVtICLQmtC+0L7RgNC00LjQvdGD0ZQg0L/RgNC+0YbQtdGBINC/0LvQsNC90YPQstCw0L3QvdGPINC30LzRltC90LgiCiAgICAgICAgYXBwcm92ZXIgLT4gc3lzdGVtICLQn9C+0LPQvtC00LbRg9GUINCw0LHQviDQstGW0LTRhdC40LvRj9GUINC30LDQv9C40YLQuCIKICAgICAgICBzcGVjaWFsaXN0IC0+IHN5c3RlbSAi0JDQvdCw0LvRltC30YPRlCDQv9C10YDQtdGC0LjQvdC4INCG0KIt0LrQvtC80L/QvtC90LXQvdGC0ZbQsiDRgtCwINGE0ZbQutGB0YPRlCDRgNC10LfRg9C70YzRgtCw0YLQuCDRgNC10LDQu9GW0LfQsNGG0ZbRlyDQt9C80ZbQvSIKICAgICAgICB0ZXN0ZXIgLT4gc3lzdGVtICLQn9C10YDQtdCy0ZbRgNGP0ZQg0YDQtdC30YPQu9GM0YLQsNGC0Lgg0LLQuNC60L7QvdCw0L3QvdGPINC30LzRltC90LgiCiAgICAgICAgYWRtaW4gLT4gc3lzdGVtICLQndCw0LvQsNGI0YLQvtCy0YPRlCDQv9GA0LDQstCwINC00L7RgdGC0YPQv9GDINC60L7RgNC40YHRgtGD0LLQsNGH0ZbQsiIKCiAgICAgICAgc3lzdGVtIC0+IGNhbGVuZGFyICLQoNC10LfQtdGA0LLRg9GUINGH0LDRgSDRgNC10LDQu9GW0LfQsNGG0ZbRlyDQt9C80ZbQvdC4IgoKICAgICAgICBzeXN0ZW0gLT4gZ21haWwgItCd0LDQtNGB0LjQu9Cw0ZQg0LvQuNGB0YLQuCIKCiAgICAgICAgLy8gPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KICAgICAgICAvLyDQl9CyJ9GP0LfQutC4IEMyCiAgICAgICAgLy8gPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KCiAgICAgICAgaW5pdGlhdG9yIC0+IHdlYiAi0KHRgtCy0L7RgNGO0ZQg0LfQsNC/0LjRgtC4INC90LAg0LfQvNGW0L3RgyIgIkhUVFBTIgogICAgICAgIG1hbmFnZXIgLT4gd2ViICLQmtC+0L7RgNC00LjQvdGD0ZQg0L/RgNC+0YbQtdGBINC/0LvQsNC90YPQstCw0L3QvdGPINC30LzRltC9IiAiSFRUUFMiCiAgICAgICAgYXBwcm92ZXIgLT4gd2ViICLQn9C+0LPQvtC00LbRg9GUINCw0LHQviDQstGW0LTRhdC40LvRj9GUINC30LDQv9C40YLQuCIgIkhUVFBTIgogICAgICAgIHNwZWNpYWxpc3QgLT4gd2ViICLQkNC90LDQu9GW0LfRg9GUINC60L7QvdGE0LvRltC60YLQuCDRgtCwINGE0ZbQutGB0YPRlCDRgNC10LfRg9C70YzRgtCw0YLQuCDRgNC10LDQu9GW0LfQsNGG0ZbRlyIgIkhUVFBTIgogICAgICAgIHRlc3RlciAtPiB3ZWIgItCk0ZbQutGB0YPRlCDRgNC10LfRg9C70YzRgtCw0YLQuCDRgtC10YHRgtGD0LLQsNC90L3RjyIgIkhUVFBTIgogICAgICAgIGFkbWluIC0+IHdlYiAi0JrQtdGA0YPRlCDQutC+0YDQuNGB0YLRg9Cy0LDRh9Cw0LzQuCwg0YDQvtC70Y/QvNC4INGC0LAg0L/RgNCw0LLQsNC80Lgg0LTQvtGB0YLRg9C/0YMiICJIVFRQUyIKCiAgICAgICAgd2ViIC0+IGFwaSAi0J3QsNC00YHQuNC70LDRlCDQt9Cw0L/QuNGC0Lgg0YLQsCDQvtGC0YDQuNC80YPRlCDRgNC10LfRg9C70YzRgtCw0YLQuCDRl9GFINC+0LHRgNC+0LHQutC4IiAiUkVTVCBBUEksIEpTT04sIEhUVFBTIgoKICAgICAgICBhcGkgLT4gZGIgItCX0YfQuNGC0YPRlCDRgtCwINC30LHQtdGA0ZbQs9Cw0ZQg0LTQsNC90ZYiICJNeVNRTCBQcm90b2NvbCAoVENQL0lQKSwgVExTIgoKICAgICAgICBhcGkgLT4gY2FsZW5kYXIgItCg0LXRlNGB0YLRgNGD0ZQg0L3QvtCy0ZYg0L/QvtC00ZbRlyDQsiDQutCw0LvQtdC90LTQsNGA0ZYiICJHb29nbGUgQ2FsZW5kYXIgQVBJLCBIVFRQUywgT0F1dGggMi4wIgoKICAgICAgICBhcGkgLT4gcXVldWUgItCf0YPQsdC70ZbQutGD0ZQg0L/QvtC00ZbRlyDQtNC70Y8g0YHQv9C+0LLRltGJ0LXQvdGMIiAiQU1RUCIgewogICAgICAgICAgICB0YWdzICJBc3luYyIKICAgICAgICB9CgogICAgICAgIHdvcmtlciAtPiBxdWV1ZSAi0J7RgtGA0LjQvNGD0ZQg0L/QvtCy0ZbQtNC+0LzQu9C10L3QvdGPINC3INGH0LXRgNCz0LgiICJBTVFQIiB7CiAgICAgICAgICAgIHRhZ3MgIkFzeW5jIgogICAgICAgIH0KCiAgICAgICAgd29ya2VyIC0+IGdtYWlsICLQndCw0LTRgdC40LvQsNGUINC10LvQtdC60YLRgNC+0L3QvdGWINC70LjRgdGC0LgiICJHbWFpbCBBUEksIEhUVFBTLCBPQXV0aCAyLjAiCgogICAgICAgIC8vID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CiAgICAgICAgLy8g0JfQsifRj9C30LrQuCBDMwogICAgICAgIC8vID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CgogICAgICAgIC8vINCS0LfQsNGU0LzQvtC00ZbRjyDQstC10LHQt9Cw0YHRgtC+0YHRg9C90LrRgyDQtyBCYWNrZW5kCgogICAgICAgIHdlYiAtPiBhdXRoRmlsdGVyICLQndCw0LTRgdC40LvQsNGUINC30LDRhdC40YnQtdC90ZYg0LfQsNC/0LjRgtC4IiAiUkVTVCBBUEksIEpTT04sIEhUVFBTIgoKICAgICAgICB3ZWIgLT4gYWNjZXNzQ29udHJvbGxlciAi0J/QtdGA0LXQtNCw0ZQg0L7QsdC70ZbQutC+0LLRliDQtNCw0L3RliDQtNC70Y8g0LLRhdC+0LTRgyIgIlJFU1QgQVBJLCBKU09OLCBIVFRQUyIKCiAgICAgICAgLy8g0KTRltC70YzRgtGAINCw0LLRgtC10L3RgtC40YTRltC60LDRhtGW0Zcg0YLQsCDQsNCy0YLQvtGA0LjQt9Cw0YbRltGXCgogICAgICAgIGF1dGhGaWx0ZXIgLT4gcmVxdWVzdENvbnRyb2xsZXIgItCU0L7Qt9Cy0L7Qu9GP0ZQg0LrQtdGA0YPQstCw0L3QvdGPINC30LDQv9C40YLQsNC80Lgg0L3QsCDQt9C80ZbQvdC4IgoKICAgICAgICBhdXRoRmlsdGVyIC0+IGFwcHJvdmFsQ29udHJvbGxlciAi0JTQvtC30LLQvtC70Y/RlCDQv9C+0LPQvtC00LbQtdC90L3RjyDQsNCx0L4g0LLRltC00YXQuNC70LXQvdC90Y8g0LfQvNGW0L0iCgogICAgICAgIGF1dGhGaWx0ZXIgLT4gcGxhbm5pbmdDb250cm9sbGVyICLQlNC+0LfQstC+0LvRj9GUINC/0LvQsNC90YPQstCw0L3QvdGPINC30LzRltC9IgoKICAgICAgICBhdXRoRmlsdGVyIC0+IGNvbXBvbmVudENvbnRyb2xsZXIgItCU0L7Qt9Cy0L7Qu9GP0ZQg0L/QtdGA0LXQstGW0YDQutGDINCG0KIt0LrQvtC80L/QvtC90LXQvdGC0ZbQsiIKCiAgICAgICAgYXV0aEZpbHRlciAtPiByZXN1bHRDb250cm9sbGVyICLQlNC+0LfQstC+0LvRj9GUINC60LXRgNGD0LLQsNC90L3RjyDRgNC10LfRg9C70YzRgtCw0YLQsNC80Lgg0LfQvNGW0L0iCgogICAgICAgIGF1dGhGaWx0ZXIgLT4gYWNjZXNzQ29udHJvbGxlciAi0JTQvtC30LLQvtC70Y/RlCDQsNC00LzRltC90ZbRgdGC0YDQsNGC0LjQstC90ZYg0L7Qv9C10YDQsNGG0ZbRlyIKCiAgICAgICAgYXV0aEZpbHRlciAtPiBwbGFuQ29udHJvbGxlciAi0JTQvtC30LLQvtC70Y/RlCDQutC10YDRg9Cy0LDQvdC90Y8g0L/Qu9Cw0L3QsNC80LgiCgoKICAgICAgICAvLyDQmtC+0L3RgtGA0L7Qu9C10YDQuCDRgtCwINC60L7QvNC/0L7QvdC10L3RgtC4INCx0ZbQt9C90LXRgS3Qu9C+0LPRltC60LgKICAgICAgICAKICAgICAgICByZXF1ZXN0Q29udHJvbGxlciAtPiByZXF1ZXN0U2VydmljZSAi0JLQuNC60LvQuNC60LDRlCDQvtC/0LXRgNCw0YbRltGXINC60LXRgNGD0LLQsNC90L3RjyDQt9Cw0L/QuNGC0LDQvNC4IgoKICAgICAgICBhcHByb3ZhbENvbnRyb2xsZXIgLT4gYXBwcm92YWxTZXJ2aWNlICLQn9C10YDQtdC00LDRlCDRgNGW0YjQtdC90L3RjyDRidC+0LTQviDQt9C80ZbQvdC4IgoKICAgICAgICBwbGFubmluZ0NvbnRyb2xsZXIgLT4gdGltZVNlcnZpY2UgItCG0L3RltGG0ZbRjtGUINC/0LXRgNC10LLRltGA0LrRgyDRh9Cw0YHQvtCy0LjRhSDQutC+0L3RhNC70ZbQutGC0ZbQsiDRgtCwINC/0LXRgNC10L/Qu9Cw0L3Rg9Cy0LDQvdC90Y8iCgogICAgICAgIGNvbXBvbmVudENvbnRyb2xsZXIgLT4gY29tcG9uZW50U2VydmljZSAi0IbQvdGW0YbRltGO0ZQg0L/QtdGA0LXQstGW0YDQutGDINGB0YPQvNGW0YHQvdC+0YHRgtGWINCG0KIt0LrQvtC80L/QvtC90LXQvdGC0ZbQsiIKCiAgICAgICAgcmVzdWx0Q29udHJvbGxlciAtPiByZXN1bHRTZXJ2aWNlICLQn9C10YDQtdC00LDRlCDRgNC10LfRg9C70YzRgtCw0YLQuCDQstC40LrQvtC90LDQvdC90Y8g0LfQvNGW0L0iCgogICAgICAgIGFjY2Vzc0NvbnRyb2xsZXIgLT4gYWNjZXNzU2VydmljZSAi0J/QtdGA0LXQtNCw0ZQg0LfQsNC/0LjRgtC4INC90LAg0LrQtdGA0YPQstCw0L3QvdGPINC00L7RgdGC0YPQv9C+0LwiCgogICAgICAgIHBsYW5Db250cm9sbGVyIC0+IHBsYW5TZXJ2aWNlICLQn9C10YDQtdC00LDRlCDQtNCw0L3RliDQv9C70LDQvdGW0LIg0YDQtdCw0LvRltC30LDRhtGW0Zcg0YLQsCByb2xsYmFjay3Qv9C70LDQvdGW0LIiCgoKICAgICAgICAvLyDQmtC10YDRg9Cy0LDQvdC90Y8g0LfQsNC/0LjRgtCw0LzQuCDQvdCwINC30LzRltC90LgKCiAgICAgICAgcmVxdWVzdFNlcnZpY2UgLT4gUmVwb3NpdG9yeSAi0KHRgtCy0L7RgNGO0ZQg0YLQsCDQvtC90L7QstC70Y7RlCDQt9Cw0L/QuNGC0LgiCgoKICAgICAgICAvLyDQmtC10YDRg9Cy0LDQvdC90Y8g0L/QvtCz0L7QtNC20LXQvdC90Y/QvNC4CgogICAgICAgIGFwcHJvdmFsU2VydmljZSAtPiBSZXBvc2l0b3J5ICLQntGC0YDQuNC80YPRlCDQt9Cw0L/QuNGC0LgsINC30LHQtdGA0ZbQs9Cw0ZQg0YDRltGI0LXQvdC90Y8g0YLQsCDQvtC90L7QstC70Y7RlCDRgdGC0LDRgtGD0YHQuCDQt9C80ZbQvSIKCiAgICAgICAgYXBwcm92YWxTZXJ2aWNlIC0+IHF1ZXVlQWRhcHRlciAi0IbQvdGW0YbRltGO0ZQg0YHQv9C+0LLRltGJ0LXQvdC90Y8g0L/RgNC+INC/0YDQuNC50L3Rj9GC0LUg0YDRltGI0LXQvdC90Y8iCgoKICAgICAgICAvLyDQmtC10YDRg9Cy0LDQvdC90Y8g0YfQsNGB0L7QstC40LzQuCDQv9C10YDQtdGC0LjQvdCw0LzQuAoKICAgICAgICB0aW1lU2VydmljZSAtPiBSZXBvc2l0b3J5ICLQntGC0YDQuNC80YPRlCDQt9Cw0L/Qu9Cw0L3QvtCy0LDQvdGWINC30LzRltC90LgsINC+0L3QvtCy0LvRjtGUINGH0LDRgSDRgtCwINC30LHQtdGA0ZbQs9Cw0ZQg0YDRltGI0LXQvdC90Y8iCgogICAgICAgIHRpbWVTZXJ2aWNlIC0+IGNvbXBvbmVudFNlcnZpY2UgItCG0L3RltGG0ZbRjtGUINC/0LXRgNC10LLRltGA0LrRgyDRgdGD0LzRltGB0L3QvtGB0YLRliDQv9GA0Lgg0YfQsNGB0L7QstC+0LzRgyDQv9C10YDQtdGC0LjQvdGWIgoKICAgICAgICB0aW1lU2VydmljZSAtPiBjYWxlbmRhckFkYXB0ZXIgItCg0LXQt9C10YDQstGD0ZQg0YfQsNGBIgoKCiAgICAgICAgLy8g0JrQtdGA0YPQstCw0L3QvdGPINC/0LXRgNC10YLQuNC90LDQvNC4INCG0KIt0LrQvtC80L/QvtC90LXQvdGC0ZbQsgoKICAgICAgICBjb21wb25lbnRTZXJ2aWNlIC0+IFJlcG9zaXRvcnkgItCe0YLRgNC40LzRg9GUINC00LDQvdGWINCG0KIt0LrQvtC80L/QvtC90LXQvdGC0ZbQsiIKCgogICAgICAgIC8vINCa0LXRgNGD0LLQsNC90L3RjyDQv9C70LDQvdCw0LzQuAoKICAgICAgICBwbGFuU2VydmljZSAtPiBSZXBvc2l0b3J5ICLQntGC0YDQuNC80YPRlCDRgtCwINC30LHQtdGA0ZbQs9Cw0ZQg0L/Qu9Cw0L3QuCDRgNC10LDQu9GW0LfQsNGG0ZbRlyDQuSByb2xsYmFjay3Qv9C70LDQvdC4IgoKCiAgICAgICAgLy8g0JrQtdGA0YPQstCw0L3QvdGPINGA0LXQt9GD0LvRjNGC0LDRgtCw0LzQuCDQt9C80ZbQvQoKICAgICAgICByZXN1bHRTZXJ2aWNlIC0+IFJlcG9zaXRvcnkgItCX0LHQtdGA0ZbQs9Cw0ZQg0YDQtdC30YPQu9GM0YLQsNGC0Lgg0YDQtdCw0LvRltC30LDRhtGW0Zcg0Lkg0YLQtdGB0YLRg9Cy0LDQvdC90Y8g0YLQsCDQvtGC0YDQuNC80YPRlCDRltGB0YLQvtGA0ZbRjiDQt9C80ZbQvSIKCgogICAgICAgIC8vINCa0LXRgNGD0LLQsNC90L3RjyDQutC+0YDQuNGB0YLRg9Cy0LDRh9Cw0LzQuCDRgtCwINC00L7RgdGC0YPQv9C+0LwKCiAgICAgICAgYWNjZXNzU2VydmljZSAtPiBSZXBvc2l0b3J5ICLQntGC0YDQuNC80YPRlCDRgtCwINC+0L3QvtCy0LvRjtGUINC00LDQvdGWINC60L7RgNC40YHRgtGD0LLQsNGH0ZbQsiwg0YDQvtC70LXQuSDRliDQv9GA0LDQsiDQtNC+0YHRgtGD0L/RgyIKCgogICAgICAgIC8vINCU0L7RgdGC0YPQvyDQtNC+INCx0LDQt9C4INC00LDQvdC40YUKCiAgICAgICAgUmVwb3NpdG9yeSAtPiBkYiAi0JfRh9C40YLRg9GUINGC0LAg0LfQsdC10YDRltCz0LDRlCDQtNCw0L3RliIgIk15U1FMIFByb3RvY29sIChUQ1AvSVApLCBUTFMiCgoKICAgICAgICAvLyDQktC30LDRlNC80L7QtNGW0Y8g0ZbQtyDQt9C+0LLQvdGW0YjQvdGW0Lwg0LrQsNC70LXQvdC00LDRgNC10LwKCiAgICAgICAgY2FsZW5kYXJBZGFwdGVyIC0+IGNhbGVuZGFyICLQoNC10ZTRgdGC0YDRg9GUINC/0L7QtNGW0Zcg0LIg0LrQsNC70LXQvdC00LDRgNGWIiAiR29vZ2xlIENhbGVuZGFyIEFQSSwgSFRUUFMsIE9BdXRoIDIuMCIKCgogICAgICAgIC8vINCS0LfQsNGU0LzQvtC00ZbRjyDQtyDQsdGA0L7QutC10YDQvtC8INC/0L7QstGW0LTQvtC80LvQtdC90YwKCiAgICAgICAgcXVldWVBZGFwdGVyIC0+IHF1ZXVlICLQndCw0LTRgdC40LvQsNC90L3RjyDRgdC/0L7QstGW0YnQtdC90Ywg0LTQviDRh9C10YDQs9C4IiAiQU1RUCIgewogICAgICAgICAgICB0YWdzICJBc3luYyIKICAgICAgICB9CgogICAgICAgIC8vID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CiAgICAgICAgLy8g0KHQtdGA0LXQtNC+0LLQuNGJ0LUg0YDQvtC30LPQvtGA0YLQsNC90L3RjyBQcm9kdWN0aW9uCiAgICAgICAgLy8gPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KCiAgICAgICAgcHJvZCA9IGRlcGxveW1lbnRFbnZpcm9ubWVudCAiUHJvZHVjdGlvbiIgewoKICAgICAgICAgICAgZGVwbG95bWVudE5vZGUgItCf0YDQuNGB0YLRgNGW0Lkg0LrQvtGA0LjRgdGC0YPQstCw0YfQsCIgIiIgItCf0Jog0LDQsdC+INGB0LzQsNGA0YLRhNC+0L0sINCy0LXQsdCx0YDQsNGD0LfQtdGAIiB7CgogICAgICAgICAgICAgICAgd2ViSW5zdCA9IGNvbnRhaW5lckluc3RhbmNlIHdlYgoKICAgICAgICAgICAgfQoKICAgICAgICAgICAgZGVwbG95bWVudE5vZGUgItCl0LzQsNGA0L3QtSDRgdC10YDQtdC00L7QstC40YnQtSBQcm9kdWN0aW9uIiB7CgogICAgICAgICAgICAgICAgZGVwbG95bWVudE5vZGUgItCl0LzQsNGA0L3QsCDQv9C70LDRgtGE0L7RgNC80LAiICIiICJQYWFTIiB7CgogICAgICAgICAgICAgICAgICAgIGhvc3RpbmcgPSBpbmZyYXN0cnVjdHVyZU5vZGUgItCh0YLQsNGC0LjRh9C90LjQuSDRhdC+0YHRgtC40L3QsyIgItCg0L7Qt9C00LDRh9CwINGB0YLQsNGC0LjRh9C90LjRhSDRhNCw0LnQu9GW0LIgUmVhY3QgU1BBIiAiU3RhdGljIEhvc3RpbmciCgogICAgICAgICAgICAgICAgICAgIC8vZ2F0ZXdheSA9IGluZnJhc3RydWN0dXJlTm9kZSAiSFRUUFMt0YjQu9GO0LciICJUTFMsINC80LDRgNGI0YDRg9GC0LjQt9Cw0YbRltGPIEFQSS3Qt9Cw0L/QuNGC0ZbQsiIgIk1hbmFnZWQgUmV2ZXJzZSBQcm94eSIKCiAgICAgICAgICAgICAgICAgICAgZGVwbG95bWVudE5vZGUgIldlYiBTZXJ2aWNlIiAiIiAiUHl0aG9uIFJ1bnRpbWUiIHsKCiAgICAgICAgICAgICAgICAgICAgICAgIGFwaUluc3QgPSBjb250YWluZXJJbnN0YW5jZSBhcGkKCiAgICAgICAgICAgICAgICAgICAgfQoKICAgICAgICAgICAgICAgICAgICBkZXBsb3ltZW50Tm9kZSAiQmFja2dyb3VuZCBXb3JrZXIiICIiICJQeXRob24gUnVudGltZSIgewoKICAgICAgICAgICAgICAgICAgICAgICAgd29ya2VySW5zdCA9IGNvbnRhaW5lckluc3RhbmNlIHdvcmtlcgoKICAgICAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgICAgICB9CgogICAgICAgICAgICAgICAgZGVwbG95bWVudE5vZGUgItCa0LXRgNC+0LLQsNC90LjQuSDQsdGA0L7QutC10YAg0L/QvtCy0ZbQtNC+0LzQu9C10L3RjCIgIiIgIk1hbmFnZWQgTWVzc2FnZSBCcm9rZXIiIHsKCiAgICAgICAgICAgICAgICAgICAgcXVldWVJbnN0ID0gY29udGFpbmVySW5zdGFuY2UgcXVldWUKCiAgICAgICAgICAgICAgICB9CgogICAgICAgICAgICAgICAgZGVwbG95bWVudE5vZGUgItCa0LXRgNC+0LLQsNC90LAg0LHQsNC30LAg0LTQsNC90LjRhSIgIiIgIkRCYWFTIiB7CgogICAgICAgICAgICAgICAgICAgIGRiSW5zdCA9IGNvbnRhaW5lckluc3RhbmNlIGRiCgogICAgICAgICAgICAgICAgfQogICAgICAgICAgICB9CgogICAgICAgICAgICAvLyDQl9Cw0LLQsNC90YLQsNC20LXQvdC90Y8g0LLQtdCx0LfQsNGB0YLQvtGB0YPQvdC60YMKCiAgICAgICAgICAgIHdlYkluc3QgLT4gaG9zdGluZyAi0JfQsNCy0LDQvdGC0LDQttGD0ZQgU1BBIiAiSFRUUFMiCgogICAgICAgICAgICAvLyDQktC30LDRlNC80L7QtNGW0Y8g0LcgQmFja2VuZAoKICAgICAgICAgICAgLy93ZWJJbnN0IC0+IGdhdGV3YXkgItCd0LDQtNGB0LjQu9Cw0ZQgQVBJLdC30LDQv9C40YLQuCIgIkhUVFBTLCBKU09OIgoKICAgICAgICAgICAgLy9nYXRld2F5IC0+IGFwaUluc3QgItCf0LXRgNC10LTQsNGUINC30LDQv9C40YLQuCDQtNC+IEJhY2tlbmQiICJIVFRQIgoKICAgICAgICB9CgogICAgfQoKICAgIHZpZXdzIHsKCiAgICAgICAgc3lzdGVtQ29udGV4dCBzeXN0ZW0gIkMxIiAi0JTRltCw0LPRgNCw0LzQsCDRgdC40YHRgtC10LzQvdC+0LPQviDQutC+0L3RgtC10LrRgdGC0YMiIHsKICAgICAgICAgICAgaW5jbHVkZSAqCiAgICAgICAgfQoKICAgICAgICBjb250YWluZXIgc3lzdGVtICJDMiIgItCU0ZbQsNCz0YDQsNC80LAg0LrQvtC90YLQtdC50L3QtdGA0ZbQsiIgewogICAgICAgICAgICBpbmNsdWRlICoKICAgICAgICB9CgogICAgICAgIGNvbXBvbmVudCBhcGkgIkMzIiAi0JTRltCw0LPRgNCw0LzQsCDQutC+0LzQv9C+0L3QtdC90YLRltCyIEJhY2tlbmQiIHsKICAgICAgICAgICAgaW5jbHVkZSAqCiAgICAgICAgfQoKCiAgICAgICAgZHluYW1pYyBzeXN0ZW0gIlVDMDgiICLQn9C10YDQtdCy0ZbRgNC40YLQuCDQutC+0L3RhNC70ZbQutGC0Lgg0LIg0LrQsNC70LXQvdC00LDRgNGWIiB7CiAgICAgICAgICAgIAogICAgICAgICAgICBtYW5hZ2VyIC0+IHdlYiAi0IbQvdGW0YbRltGO0ZQg0L/QtdGA0LXQstGW0YDQutGDINC60L7QvdGE0LvRltC60YLRltCyINGDINC60LDQu9C10L3QtNCw0YDRliIKCiAgICAgICAgICAgIHdlYiAtPiBhcGkgItCd0LDQtNGB0LjQu9Cw0ZQg0LfQsNC/0LjRgiDQvdCwINC/0LXRgNC10LLRltGA0LrRgyDRh9Cw0YHQvtCy0LjRhSDQv9C10YDQtdGC0LjQvdGW0LIiCgogICAgICAgICAgICBhcGkgLT4gZGIgItCe0YLRgNC40LzRg9GUINC00LDQvdGWINC30LDQv9C40YLRgyDQvdCwINC30LzRltC90YMiCgogICAgICAgICAgICBhcGkgLT4gZGIgItCe0YLRgNC40LzRg9GUINC00LDQvdGWINC30LDQv9C70LDQvdC+0LLQsNC90LjRhSDQt9C80ZbQvSDQt9CwINGH0LDRgdC+0LLQuNC8INGW0L3RgtC10YDQstCw0LvQvtC8IgoKICAgICAgICAgICAgLy93ZWIgLT4gbWFuYWdlciAi0JfQsNC/0LjRgiDQvdCwINC30LDRgtCy0LXRgNC00LbQtdC90L3RjyDRh9Cw0YHRgyDQstC40LrQvtC90LDQvdC90Y8g0LfQvNGW0L3QuCIKCiAgICAgICAgICAgIG1hbmFnZXIgLT4gd2ViICLQl9Cw0YLQstC10YDQtNC20YPRlCDQt9Cw0L/Qu9Cw0L3QvtCy0LDQvdC40Lkg0YfQsNGBINCy0LjQutC+0L3QsNC90L3RjyDQt9C80ZbQvdC4IgoKICAgICAgICAgICAgd2ViIC0+IGFwaSAi0J/QtdGA0LXQtNCw0ZQg0L/RltC00YLQstC10YDQtNC20LXQvdC90Y8g0LfQsNGC0LLQtdGA0LTQttC10L3QvdGPINGH0LDRgdGDIgoKICAgICAgICAgICAgYXBpIC0+IGNhbGVuZGFyICLQoNC10ZTRgdGC0YDRg9GUINC/0L7Qs9C+0LTQttC10L3RgyDQt9C80ZbQvdGDINCyINC60LDQu9C10L3QtNCw0YDRliIKCiAgICAgICAgICAgIGFwaSAtPiBkYiAi0JfQsdC10YDRltCz0LDRlCDQt9C80ZbQvdGDINGC0LAg0L/RgNC40LnQvdGP0YLQtSDRgNGW0YjQtdC90L3RjyIKICAgICAgICB9CgogICAgICAgIGRlcGxveW1lbnQgc3lzdGVtIHByb2QgIkRlcGxveW1lbnQiICLQlNGW0LDQs9GA0LDQvNCwINGA0L7Qt9Cz0L7RgNGC0LDQvdC90Y8g4oCUINGB0LXRgNC10LTQvtCy0LjRidC1IFByb2R1Y3Rpb24iIHsKCiAgICAgICAgICAgIGluY2x1ZGUgKgoKICAgICAgICAgICAgLy9leGNsdWRlIHJlbGF0aW9uc2hpcD09d2ViSW5zdC0+YXBpSW5zdAoKICAgICAgICB9CgogICAgICAgIHN0eWxlcyB7CgogICAgICAgICAgICBlbGVtZW50ICJQZXJzb24iIHsKICAgICAgICAgICAgICAgIHNoYXBlIFBlcnNvbgogICAgICAgICAgICAgICAgYmFja2dyb3VuZCAjMDg0MjdCCiAgICAgICAgICAgICAgICBjb2xvciAjZmZmZmZmCiAgICAgICAgICAgIH0KCiAgICAgICAgICAgIGVsZW1lbnQgIlNvZnR3YXJlIFN5c3RlbSIgewogICAgICAgICAgICAgICAgc2hhcGUgUm91bmRlZEJveAogICAgICAgICAgICAgICAgYmFja2dyb3VuZCAjNDM4REQ1CiAgICAgICAgICAgICAgICBjb2xvciAjMjQzRDMyCiAgICAgICAgICAgICAgICB3aWR0aCA1NTAKICAgICAgICAgICAgICAgIGhlaWdodCAzNTAKICAgICAgICAgICAgICAgIGZvbnRTaXplIDI0CiAgICAgICAgICAgIH0KCiAgICAgICAgICAgIGVsZW1lbnQgIkV4dGVybmFsIiB7CiAgICAgICAgICAgICAgICBiYWNrZ3JvdW5kICM4QjhCOEIKICAgICAgICAgICAgICAgIGNvbG9yICM0MDM1NEYKICAgICAgICAgICAgICAgIHdpZHRoIDQ1MAogICAgICAgICAgICAgICAgaGVpZ2h0IDI1MAogICAgICAgICAgICB9CgogICAgICAgICAgICBlbGVtZW50ICJDb250YWluZXIiIHsKICAgICAgICAgICAgICAgIHNoYXBlIFJvdW5kZWRCb3gKICAgICAgICAgICAgICAgIGJhY2tncm91bmQgIzQzOERENQogICAgICAgICAgICAgICAgY29sb3IgI2ZmZmZmZgogICAgICAgICAgICAgICAgd2lkdGggNDUwCiAgICAgICAgICAgICAgICBoZWlnaHQgMzAwCiAgICAgICAgICAgICAgICBmb250U2l6ZSAyNAogICAgICAgICAgICB9CgogICAgICAgICAgICBlbGVtZW50ICJDb21wb25lbnQiIHsKICAgICAgICAgICAgICAgIHNoYXBlIFJvdW5kZWRCb3gKICAgICAgICAgICAgICAgIGJhY2tncm91bmQgI0IzRDNGMgogICAgICAgICAgICAgICAgY29sb3IgIzI0M0QzMgogICAgICAgICAgICAgICAgd2lkdGggNDUwCiAgICAgICAgICAgICAgICBoZWlnaHQgMzAwCiAgICAgICAgICAgICAgICBmb250U2l6ZSAyNAogICAgICAgICAgICB9CgogICAgICAgICAgICBlbGVtZW50ICJXZWIiIHsKICAgICAgICAgICAgICAgIHNoYXBlIFdlYkJyb3dzZXIKICAgICAgICAgICAgfQoKICAgICAgICAgICAgZWxlbWVudCAiRGF0YWJhc2UiIHsKICAgICAgICAgICAgICAgIHNoYXBlIEN5bGluZGVyCiAgICAgICAgICAgIH0KCiAgICAgICAgICAgIGVsZW1lbnQgIlF1ZXVlIiB7CiAgICAgICAgICAgICAgICBzaGFwZSBQaXBlCiAgICAgICAgICAgIH0KCiAgICAgICAgICAgIHJlbGF0aW9uc2hpcCAiUmVsYXRpb25zaGlwIiB7CiAgICAgICAgICAgICAgICBjb2xvciAjODA4MDgwCiAgICAgICAgICAgICAgICBzdHlsZSBkYXNoZWQKICAgICAgICAgICAgfQoKICAgICAgICAgICAgcmVsYXRpb25zaGlwICJBc3luYyIgewogICAgICAgICAgICAgICAgc3R5bGUgZG90dGVkCiAgICAgICAgICAgIH0KCiAgICAgICAgICAgIGVsZW1lbnQgIlJlcG9zaXRvcnkiIHsKICAgICAgICAgICAgICAgIHdpZHRoIDE4MDAKICAgICAgICAgICAgICAgIGhlaWdodCAzMDAKICAgICAgICAgICAgfQoKICAgICAgICAgICAgZWxlbWVudCAiSW5mcmFzdHJ1Y3R1cmUgTm9kZSIgewogICAgICAgICAgICAgICAgc2hhcGUgUm91bmRlZEJveAogICAgICAgICAgICAgICAgYmFja2dyb3VuZCAjRTVFNUU1CiAgICAgICAgICAgICAgICBjb2xvciAjMjQzRDMyCiAgICAgICAgICAgICAgICB3aWR0aCA0NTAKICAgICAgICAgICAgICAgIGhlaWdodCAyNTAKICAgICAgICAgICAgICAgIGZvbnRTaXplIDI0CiAgICAgICAgICAgIH0KCiAgICAgICAgfQogICAgfQp9",
+    "structurizr.inspection.info" : "0",
+    "structurizr.inspection.ignore" : "0",
+    "structurizr.inspection.warning" : "0"
+  },
+  "views" : {
+    "componentViews" : [ {
+      "containerId" : "9",
+      "description" : "Діаграма компонентів Backend",
+      "dimensions" : {
+        "height" : 4320,
+        "width" : 6090
+      },
+      "elements" : [ {
+        "id" : "8",
+        "x" : 4145,
+        "y" : 250
+      }, {
+        "id" : "10",
+        "x" : 2955,
+        "y" : 755
+      }, {
+        "id" : "11",
+        "x" : 1335,
+        "y" : 1470
+      }, {
+        "id" : "12",
+        "x" : 710,
+        "y" : 1495
+      }, {
+        "id" : "13",
+        "x" : 4210,
+        "y" : 1460
+      }, {
+        "id" : "14",
+        "x" : 3345,
+        "y" : 1455
+      }, {
+        "id" : "15",
+        "x" : 1990,
+        "y" : 1440
+      }, {
+        "id" : "16",
+        "x" : 2665,
+        "y" : 1455
+      }, {
+        "id" : "17",
+        "x" : 4795,
+        "y" : 1470
+      }, {
+        "id" : "18",
+        "x" : 1325,
+        "y" : 2195
+      }, {
+        "id" : "19",
+        "x" : 695,
+        "y" : 2190
+      }, {
+        "id" : "20",
+        "x" : 4210,
+        "y" : 2230
+      }, {
+        "id" : "21",
+        "x" : 3350,
+        "y" : 2225
+      }, {
+        "id" : "22",
+        "x" : 1995,
+        "y" : 2210
+      }, {
+        "id" : "23",
+        "x" : 2655,
+        "y" : 2210
+      }, {
+        "id" : "24",
+        "x" : 4795,
+        "y" : 2240
+      }, {
+        "id" : "25",
+        "x" : 1940,
+        "y" : 2990
+      }, {
+        "id" : "26",
+        "x" : 4225,
+        "y" : 2990
+      }, {
+        "id" : "27",
+        "x" : 700,
+        "y" : 2995
+      }, {
+        "id" : "28",
+        "x" : 2610,
+        "y" : 3575
+      }, {
+        "id" : "29",
+        "x" : 1305,
+        "y" : 3580
+      }, {
+        "id" : "31",
+        "x" : 4220,
+        "y" : 4040
+      } ],
+      "externalContainerBoundariesVisible" : false,
+      "key" : "C3",
+      "name" : "Component View: ІС керування змінами в ІТ-інфраструктурі та сервісах - Backend",
+      "order" : 3,
+      "relationships" : [ {
+        "id" : "53"
+      }, {
+        "id" : "54",
+        "vertices" : [ {
+          "x" : 5020,
+          "y" : 411
+        } ]
+      }, {
+        "id" : "55"
+      }, {
+        "id" : "56",
+        "vertices" : [ {
+          "x" : 1180,
+          "y" : 1375
+        } ]
+      }, {
+        "id" : "57"
+      }, {
+        "id" : "58"
+      }, {
+        "id" : "59"
+      }, {
+        "id" : "60",
+        "vertices" : [ {
+          "x" : 3525,
+          "y" : 960
+        } ]
+      }, {
+        "id" : "61"
+      }, {
+        "id" : "62"
+      }, {
+        "id" : "63"
+      }, {
+        "id" : "64"
+      }, {
+        "id" : "65"
+      }, {
+        "id" : "66"
+      }, {
+        "id" : "67"
+      }, {
+        "id" : "68"
+      }, {
+        "id" : "69"
+      }, {
+        "id" : "70"
+      }, {
+        "id" : "71"
+      }, {
+        "id" : "72"
+      }, {
+        "id" : "73"
+      }, {
+        "id" : "74"
+      }, {
+        "id" : "75"
+      }, {
+        "id" : "76"
+      }, {
+        "id" : "77"
+      }, {
+        "id" : "78",
+        "vertices" : [ {
+          "x" : 4775,
+          "y" : 2515
+        } ]
+      }, {
+        "id" : "79"
+      }, {
+        "id" : "80"
+      }, {
+        "id" : "81"
+      } ]
+    } ],
+    "configuration" : {
+      "lastSavedView" : "Deployment",
+      "styles" : {
+        "elements" : [ {
+          "background" : "#b3d3f2",
+          "color" : "#243d32",
+          "fontSize" : 24,
+          "height" : 300,
+          "shape" : "RoundedBox",
+          "tag" : "Component",
+          "width" : 450
+        }, {
+          "background" : "#438dd5",
+          "color" : "#ffffff",
+          "fontSize" : 24,
+          "height" : 300,
+          "shape" : "RoundedBox",
+          "tag" : "Container",
+          "width" : 450
+        }, {
+          "shape" : "Cylinder",
+          "tag" : "Database"
+        }, {
+          "background" : "#8b8b8b",
+          "color" : "#40354f",
+          "height" : 250,
+          "tag" : "External",
+          "width" : 450
+        }, {
+          "background" : "#e5e5e5",
+          "color" : "#243d32",
+          "fontSize" : 24,
+          "height" : 250,
+          "shape" : "RoundedBox",
+          "tag" : "Infrastructure Node",
+          "width" : 450
+        }, {
+          "background" : "#08427b",
+          "color" : "#ffffff",
+          "shape" : "Person",
+          "tag" : "Person"
+        }, {
+          "shape" : "Pipe",
+          "tag" : "Queue"
+        }, {
+          "height" : 300,
+          "tag" : "Repository",
+          "width" : 1800
+        }, {
+          "background" : "#438dd5",
+          "color" : "#243d32",
+          "fontSize" : 24,
+          "height" : 350,
+          "shape" : "RoundedBox",
+          "tag" : "Software System",
+          "width" : 550
+        }, {
+          "shape" : "WebBrowser",
+          "tag" : "Web"
+        } ],
+        "relationships" : [ {
+          "style" : "Dotted",
+          "tag" : "Async"
+        }, {
+          "color" : "#808080",
+          "style" : "Dashed",
+          "tag" : "Relationship"
+        } ]
+      },
+      "terminology" : { }
+    },
+    "containerViews" : [ {
+      "description" : "Діаграма контейнерів",
+      "dimensions" : {
+        "height" : 3526,
+        "width" : 3270
+      },
+      "elements" : [ {
+        "id" : "1",
+        "x" : 2490,
+        "y" : 1110
+      }, {
+        "id" : "2",
+        "x" : 2090,
+        "y" : 765
+      }, {
+        "id" : "3",
+        "x" : 1550,
+        "y" : 605
+      }, {
+        "id" : "4",
+        "x" : 1030,
+        "y" : 590
+      }, {
+        "id" : "5",
+        "x" : 545,
+        "y" : 770
+      }, {
+        "id" : "6",
+        "x" : 105,
+        "y" : 1035
+      }, {
+        "id" : "8",
+        "x" : 1065,
+        "y" : 1540
+      }, {
+        "id" : "9",
+        "x" : 1085,
+        "y" : 2110
+      }, {
+        "id" : "28",
+        "x" : 235,
+        "y" : 2700
+      }, {
+        "id" : "29",
+        "x" : 1050,
+        "y" : 2740
+      }, {
+        "id" : "30",
+        "x" : 1915,
+        "y" : 2745
+      }, {
+        "id" : "31",
+        "x" : 2615,
+        "y" : 2130
+      }, {
+        "id" : "32",
+        "x" : 2705,
+        "y" : 2770
+      } ],
+      "externalSoftwareSystemBoundariesVisible" : false,
+      "key" : "C2",
+      "name" : "Container View: ІС керування змінами в ІТ-інфраструктурі та сервісах",
+      "order" : 2,
+      "relationships" : [ {
+        "id" : "41",
+        "vertices" : [ {
+          "x" : 1555,
+          "y" : 1605
+        } ]
+      }, {
+        "id" : "42",
+        "vertices" : [ {
+          "x" : 1470,
+          "y" : 1535
+        } ]
+      }, {
+        "id" : "43",
+        "vertices" : [ {
+          "x" : 1360,
+          "y" : 1530
+        } ]
+      }, {
+        "id" : "44",
+        "vertices" : [ {
+          "x" : 1230,
+          "y" : 1515
+        } ]
+      }, {
+        "id" : "45",
+        "vertices" : [ {
+          "x" : 1125,
+          "y" : 1505
+        } ]
+      }, {
+        "id" : "46",
+        "vertices" : [ {
+          "x" : 1035,
+          "y" : 1565
+        } ]
+      }, {
+        "id" : "47"
+      }, {
+        "id" : "48",
+        "vertices" : [ {
+          "x" : 595,
+          "y" : 2692
+        } ]
+      }, {
+        "id" : "49",
+        "vertices" : [ {
+          "x" : 1540,
+          "y" : 2260
+        } ]
+      }, {
+        "id" : "50",
+        "vertices" : [ {
+          "x" : 1275,
+          "y" : 2410
+        } ]
+      }, {
+        "id" : "51",
+        "vertices" : [ {
+          "x" : 1550,
+          "y" : 2890
+        } ]
+      }, {
+        "id" : "52"
+      } ],
+      "softwareSystemId" : "7"
+    } ],
+    "deploymentViews" : [ {
+      "description" : "Діаграма розгортання — середовище Production",
+      "dimensions" : {
+        "height" : 1883,
+        "width" : 3759
+      },
+      "elements" : [ {
+        "id" : "82",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "83",
+        "x" : 145,
+        "y" : 755
+      }, {
+        "id" : "84",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "85",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "86",
+        "x" : 1015,
+        "y" : 305
+      }, {
+        "id" : "87",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "88",
+        "x" : 1565,
+        "y" : 840
+      }, {
+        "id" : "90",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "91",
+        "x" : 1695,
+        "y" : 275
+      }, {
+        "id" : "92",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "93",
+        "x" : 2670,
+        "y" : 405
+      }, {
+        "id" : "96",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "97",
+        "x" : 2705,
+        "y" : 1005
+      } ],
+      "environment" : "Production",
+      "key" : "Deployment",
+      "name" : "Deployment View: ІС керування змінами в ІТ-інфраструктурі та сервісах - Production",
+      "order" : 5,
+      "relationships" : [ {
+        "id" : "89"
+      }, {
+        "id" : "94"
+      }, {
+        "id" : "95"
+      }, {
+        "id" : "98"
+      }, {
+        "id" : "99"
+      } ],
+      "softwareSystemId" : "7"
+    } ],
+    "dynamicViews" : [ {
+      "description" : "Перевірити конфлікти в календарі",
+      "dimensions" : {
+        "height" : 1393,
+        "width" : 3270
+      },
+      "elementId" : "7",
+      "elements" : [ {
+        "id" : "2",
+        "x" : 160,
+        "y" : 50
+      }, {
+        "id" : "8",
+        "x" : 955,
+        "y" : 125
+      }, {
+        "id" : "9",
+        "x" : 2005,
+        "y" : 105
+      }, {
+        "id" : "28",
+        "x" : 1500,
+        "y" : 790
+      }, {
+        "id" : "31",
+        "x" : 2640,
+        "y" : 590
+      } ],
+      "externalBoundariesVisible" : false,
+      "key" : "UC08",
+      "name" : "Dynamic View: ІС керування змінами в ІТ-інфраструктурі та сервісах",
+      "order" : 4,
+      "relationships" : [ {
+        "description" : "Ініціює перевірку конфліктів у календарі",
+        "id" : "42",
+        "order" : "1",
+        "response" : false,
+        "vertices" : [ {
+          "x" : 770,
+          "y" : 180
+        } ]
+      }, {
+        "description" : "Надсилає запит на перевірку часових перетинів",
+        "id" : "47",
+        "order" : "2",
+        "response" : false,
+        "vertices" : [ {
+          "x" : 1610,
+          "y" : 150
+        } ]
+      }, {
+        "description" : "Отримує дані запиту на зміну",
+        "id" : "48",
+        "order" : "3",
+        "response" : false,
+        "vertices" : [ {
+          "x" : 1625,
+          "y" : 685
+        } ]
+      }, {
+        "description" : "Отримує дані запланованих змін за часовим інтервалом",
+        "id" : "48",
+        "order" : "4",
+        "response" : false,
+        "vertices" : [ {
+          "x" : 1915,
+          "y" : 735
+        } ]
+      }, {
+        "description" : "Затверджує запланований час виконання зміни",
+        "id" : "42",
+        "order" : "5",
+        "response" : false,
+        "vertices" : [ {
+          "x" : 775,
+          "y" : 425
+        } ]
+      }, {
+        "description" : "Передає підтвердження затвердження часу",
+        "id" : "47",
+        "order" : "6",
+        "response" : false,
+        "vertices" : [ {
+          "x" : 1585,
+          "y" : 405
+        } ]
+      }, {
+        "description" : "Реєструє погоджену зміну в календарі",
+        "id" : "49",
+        "order" : "7",
+        "response" : false
+      }, {
+        "description" : "Зберігає зміну та прийняте рішення",
+        "id" : "48",
+        "order" : "8",
+        "response" : false,
+        "vertices" : [ {
+          "x" : 2190,
+          "y" : 905
+        } ]
+      } ]
+    } ],
+    "systemContextViews" : [ {
+      "description" : "Діаграма системного контексту",
+      "dimensions" : {
+        "height" : 3050,
+        "width" : 2380
+      },
+      "elements" : [ {
+        "id" : "1",
+        "x" : 1330,
+        "y" : 1075
+      }, {
+        "id" : "2",
+        "x" : 750,
+        "y" : 1070
+      }, {
+        "id" : "3",
+        "x" : 250,
+        "y" : 1445
+      }, {
+        "id" : "4",
+        "x" : 175,
+        "y" : 1970
+      }, {
+        "id" : "5",
+        "x" : 675,
+        "y" : 2340
+      }, {
+        "id" : "6",
+        "x" : 1370,
+        "y" : 2335
+      }, {
+        "id" : "7",
+        "x" : 990,
+        "y" : 1720
+      }, {
+        "id" : "31",
+        "x" : 1880,
+        "y" : 1580
+      }, {
+        "id" : "32",
+        "x" : 1860,
+        "y" : 2030
+      } ],
+      "enterpriseBoundaryVisible" : true,
+      "key" : "C1",
+      "name" : "System Context View: ІС керування змінами в ІТ-інфраструктурі та сервісах",
+      "order" : 1,
+      "relationships" : [ {
+        "id" : "33",
+        "vertices" : [ {
+          "x" : 1390,
+          "y" : 1475
+        } ]
+      }, {
+        "id" : "34",
+        "vertices" : [ {
+          "x" : 1015,
+          "y" : 1470
+        } ]
+      }, {
+        "id" : "35",
+        "vertices" : [ {
+          "x" : 670,
+          "y" : 1710
+        } ]
+      }, {
+        "id" : "36",
+        "vertices" : [ {
+          "x" : 580,
+          "y" : 2220
+        } ]
+      }, {
+        "id" : "37",
+        "vertices" : [ {
+          "x" : 1090,
+          "y" : 2165
+        } ]
+      }, {
+        "id" : "38"
+      }, {
+        "id" : "39",
+        "vertices" : [ {
+          "x" : 1560,
+          "y" : 1850
+        }, {
+          "x" : 1625,
+          "y" : 1830
+        } ]
+      }, {
+        "id" : "40",
+        "vertices" : [ {
+          "x" : 1575,
+          "y" : 2005
+        } ]
+      } ],
+      "softwareSystemId" : "7"
+    } ]
+  }
+}
